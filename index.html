@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mochi Oyen 10 Game</title><style>
+body{font-family:sans-serif;background:#222;color:#fff;text-align:center;padding:10px}
+button{background:#ff7eb6;border:0;padding:12px;margin:4px;border-radius:12px;font-weight:bold;font-size:15px}
+.box{background:#333;padding:18px;border-radius:15px;margin:14px auto;max-width:520px;display:none}
+.on{display:block}.big{font-size:85px}.gambar{font-size:55px;background:#444;border-radius:15px;padding:15px}
+.scene{width:140px;height:140px;margin:35px auto;perspective:500px}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:.3s}
+.s{position:absolute;width:140px;height:140px;background:#ffb6d9;border:3px solid #ff7eb6;border-radius:18px;font-size:60px;display:flex;align-items:center;justify-content:center}
+.f{transform:translateZ(70px)}.b{transform:rotateY(180deg) translateZ(70px)}
+.r{transform:rotateY(90deg) translateZ(70px)}.l{transform:rotateY(-90deg) translateZ(70px)}
+</style></head><body>
+<h1>🐱🌸 Mochi & Oyen 🍗😺</h1>
+<button onclick="o('a')">🎀 Mochi 3D</button><button onclick="o('b')">🍗 Makan Oyen</button>
+<button onclick="o('c')">❓ Kuis</button><button onclick="o('d')">🎬 Judul</button>
+<button onclick="o('e')">🏪 Warung</button><button onclick="o('f')">🔢 Tebak</button>
+<button onclick="o('g')">✊ Suit</button><button onclick="o('h')">⚡ Klik Cepat</button>
+<button onclick="o('i')">🐱 Tangkap</button><button onclick="o('j')">🎹 Piano</button>
+<div id="a" class="box on"><h2>🎀 Mochi 3D</h2><div class="scene"><div class="cube" id="cube">
+<div class="s f">🐱</div><div class="s b">🌸</div><div class="s r">😺</div><div class="s l">😻</div></div></div>
+<button onclick="p(-40)">⬅️</button><button onclick="p(40)">➡️</button><p id="mochiText">Halo aku Mochi!</p>
+<button onclick="mochiText.innerText=acak(['Halo! 🌸','Ayo main! 😻','Aku lapar 🍗'])">Ajak Ngomong</button></div>
+<div id="b" class="box"><h2>🍗 Kasih Makan Oyen</h2><div class="gambar" id="oyenImg">😺🍗🍗🍗</div>
+<p>Ayam: <b id="sk">0</b> / 9</p><button onclick="makan()">Kasih Ayam 🍗</button><p id="oyenText"></p></div>
+<div id="c" class="box"><h2>❓ Kuis</h2><div class="gambar">🐱❓🍗</div><p id="soal"></p><div id="pil"></div><p id="kuisText"></p></div>
+<div id="d" class="box"><h2>🎬 Judul Video</h2><div class="gambar">🎬😺🍗</div><p id="jd">Pencet Buat Judul</p>
+<button onclick="jd.innerText=acak(['Oyen Pas Bayar Malah Tidur 😂','Habis 9 Porsi Nggak Bawa Uang 🍗','Mochi Jalan-Jalan 🌸'])+' #oyen #mochi #fyp'">Buat Judul</button>
+<button onclick="navigator.clipboard.writeText(jd.innerText);alert('Kesalin!')">Salin</button></div>
+<div id="e" class="box"><h2>🏪 Warung</h2><div class="gambar">🍗🍚🥤</div>
+<button onclick="bayar('🍗',15000)">🍗 Ayam 15rb</button><button onclick="bayar('🍚',5000)">🍚 Nasi 5rb</button><button onclick="bayar('🥤',3000)">🥤 Es Teh 3rb</button>
+<p id="daftar"></p><p id="tot">Total Rp0</p></div>
+<div id="f" class="box"><h2>🔢 Tebak 1-10</h2><div class="gambar">😺🔢❓</div>
+<input id="ang" type="number" style="font-size:24px;width:90px"><button onclick="tebak()">Tebak</button><p id="tebakText"></p></div>
+<div id="g" class="box"><h2>✊ Suit</h2><div class="big" id="suitImg">😺</div><p id="suitText">Pilih</p>
+<button onclick="suit('✊')">✊ Batu</button><button onclick="suit('✌️')">✌️ Gunting</button><button onclick="suit('✋')">✋ Kertas</button></div>
+<div id="h" class="box"><h2>⚡ Klik Cepat</h2><div class="gambar">🐱⚡</div><p id="klik" style="font-size:35px">0</p>
+<button onclick="klikCepat()">KLIK! 🐱</button></div>
+<div id="i" class="box"><h2>🐱 Tangkap Mochi</h2><div class="gambar">🌸🐱🌸</div><p>Skor: <b id="tg">0</b></p>
+<button id="lari" style="font-size:60px;background:none" onclick="tangkap()">🐱</button></div>
+<div id="j" class="box"><h2>🎹 Piano</h2><div class="gambar">🎹🐱🎵</div>
+<button onclick="nada(262)">Do</button><button onclick="nada(330)">Mi</button><button onclick="nada(392)">Sol</button><button onclick="nada(523)">Do↑</button></div>
+<script>
+let x=0,n=0,u=0,t=0,k=0,mulai=0,r=1+Math.floor(Math.random()*10);
+function o(id){document.querySelectorAll('.box').forEach(e=>e.classList.remove('on'));document.getElementById(id).classList.add('on')}
+function acak(a){return a[Math.floor(Math.random()*a.length)]}
+function p(d){x+=d;cube.style.transform='rotateX(-15deg) rotateY('+x+'deg)'}p(0);
+function makan(){n=n>=9?0:n+1;sk.innerText=n;oyenText.innerText=n==9?'Kenyang! Tidur 😴':'Nyam! Lagi!';oyenImg.innerText=n==9?'😴💤🍗':'😺🍗🍗🍗'}
+let kuis=[['Oyen habis berapa porsi?',['3','9','100'],1],['Mochi warnanya?',['Pink 🌸','Hitam','Biru'],0]],ki=0;
+function tampil(){soal.innerText=kuis[ki][0];pil.innerHTML='';kuis[ki][1].forEach((v,i)=>{let b=document.createElement('button');b.innerText=v;b.onclick=()=>{kuisText.innerText=i==kuis[ki][2]?'Benar 🎉':'Salah 😹';if(i==kuis[ki][2]){ki=(ki+1)%2;setTimeout(tampil,700)}};pil.appendChild(b)})}tampil();
+function bayar(nama,h){u+=h;daftar.innerText+=nama+' ';tot.innerText='Total Rp'+u.toLocaleString('id-ID')}
+function tebak(){let v=+ang.value;tebakText.innerText=v==r?'Benar 🎉':v<r?'Kekecilan ⬆️':'Kegedean ⬇️';if(v==r)r=1+Math.floor(Math.random()*10)}
+function suit(pilih){let l=acak(['✊','✌️','✋']);suitImg.innerText=l;suitText.innerText='Kamu '+pilih+' vs '+l+' : '+(pilih==l?'Seri':(pilih=='✊'&&l=='✌️'||pilih=='✌️'&&l=='✋'||pilih=='✋'&&l=='✊')?'Menang 🎉':'Kalah 😹')}
+function klikCepat(){if(!mulai)mulai=Date.now();if(Date.now()-mulai>5000){klik.innerText='Selesai '+k;k=0;mulai=0}else klik.innerText=++k}
+function tangkap(){tg.innerText=++t;lari.style.marginLeft=(Math.random()*220-110)+'px'}
+function nada(f){let a=new AudioContext(),o=a.createOscillator();o.frequency.value=f;o.connect(a.destination);o.start();o.stop(a.currentTime+.35)}
+</script></body></html>
